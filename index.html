@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>MinerUG - Invest in Mining</title>
+
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --bg: #0a0e17;
+            --card: #111927;
+            --card2: #1a2438;
+            --border: #1e2d45;
+            --text: #e8edf5;
+            --textMuted: #7a8aa3;
+            --accent: #f7931a;
+            --gold: #ffd700;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --blue: #3498db;
+            --whatsapp: #25D366;
+            --shadow: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 85px;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 16px 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header .user-badge {
+            font-size: 12px;
+            background: var(--card2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--textMuted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header .user-badge strong {
+            color: var(--text);
+        }
+
+        .header .user-badge .notif-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .header .user-badge .notif-bell .badge-count {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: var(--red);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 10px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* ===== SECTIONS ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            color: var(--textMuted);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-box {
+            background: var(--card2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box .label {
+            font-size: 11px;
+            color: var(--textMuted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-box .value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .stat-box .value.gold {
+            color: var(--gold);
+        }
+        .stat-box .value.green {
+            color: var(--green);
+        }
+        .stat-box .value.blue {
+            color: var(--blue);
+        }
+        .stat-box .value.orange {
+            color: var(--accent);
+        }
+        .stat-box .value.red {
+            color: var(--red);
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .quick-btn {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .quick-btn .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .quick-btn .label {
+            font-size: 11px;
+            color: var(--textMuted);
+        }
+
+        .quick-btn.whatsapp {
+            border-color: var(--whatsapp);
+        }
+
+        .quick-btn.whatsapp:hover {
+            background: rgba(37, 211, 102, 0.1);
+        }
+
+        /* ===== MACHINE CARD ===== */
+        .machine-card {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .machine-card.locked {
+            opacity: 0.6;
+            border-color: var(--red);
+        }
+
+        .machine-card.locked::after {
+            content: '🔒 LOCKED';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 10px;
+            background: var(--red);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .machine-card:hover {
+            border-color: var(--accent);
+        }
+
+        .machine-card .info .name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .machine-card .info .detail {
+            font-size: 12px;
+            color: var(--textMuted);
+            margin-top: 2px;
+        }
+
+        .machine-card .info .detail .highlight {
+            color: var(--green);
+        }
+
+        .machine-card .info .detail .locked-text {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .machine-card .price {
+            text-align: right;
+        }
+
+        .machine-card .price .amount {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--gold);
+        }
+
+        .machine-card .price .daily {
+            font-size: 11px;
+            color: var(--green);
+        }
+
+        .btn-buy {
+            background: var(--accent);
+            color: #0a0e17;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-buy:hover {
+            background: #ffa726;
+            transform: scale(1.05);
+        }
+
+        .btn-buy:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0a0e17;
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: #0a0e17;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #fff;
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--textMuted);
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            padding-right: 45px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .form-group input.error {
+            border-color: var(--red);
+        }
+
+        .form-group .error-text {
+            color: var(--red);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group .error-text.show {
+            display: block;
+        }
+
+        .form-group .toggle-password {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: none;
+            border: none;
+            color: var(--textMuted);
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+        }
+
+        .form-group .toggle-password:hover {
+            color: var(--text);
+        }
+
+        .form-group .forgot-link {
+            font-size: 12px;
+            color: var(--accent);
+            cursor: pointer;
+            float: right;
+            margin-top: 4px;
+        }
+
+        .form-group .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table th {
+            text-align: left;
+            padding: 10px 8px;
+            color: var(--textMuted);
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--green);
+        }
+        .badge-warning {
+            background: rgba(241, 196, 15, 0.2);
+            color: var(--gold);
+        }
+        .badge-danger {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--red);
+        }
+        .badge-info {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--blue);
+        }
+        .badge-completed {
+            background: rgba(46, 204, 113, 0.3);
+            color: var(--green);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card);
+            border: 1px solid var(--accent);
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+            font-size: 14px;
+            z-index: 999;
+            display: none;
+            animation: slideUp 0.4s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            display: block;
+        }
+        .toast.error {
+            border-color: var(--red);
+        }
+        .toast.success {
+            border-color: var(--green);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 10px;
+            z-index: 100;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--textMuted);
+            text-decoration: none;
+            font-size: 10px;
+            gap: 2px;
+            padding: 4px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .bottom-nav .nav-item .icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .bottom-nav .nav-item.active {
+            color: var(--accent);
+        }
+
+        .bottom-nav .nav-item.active .icon {
+            color: var(--accent);
+        }
+
+        .bottom-nav .nav-item .notif-dot {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            display: none;
+        }
+
+        .bottom-nav .nav-item .notif-dot.show {
+            display: block;
+        }
+
+        /* ===== REFERRAL ===== */
+        .referral-code {
+            background: var(--card2);
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px dashed var(--accent);
+            margin: 10px 0;
+        }
+
+        .referral-code .code {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: #0a0e17;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        /* ===== NEWS ===== */
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .news-item:last-child {
+            border: none;
+        }
+
+        .news-item .title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .news-item .date {
+            font-size: 11px;
+            color: var(--textMuted);
+            margin-top: 2px;
+        }
+
+        /* ===== NOTIFICATIONS ===== */
+        .notif-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .notif-item:last-child {
+            border: none;
+        }
+
+        .notif-item .notif-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .notif-item .notif-content {
+            flex: 1;
+        }
+
+        .notif-item .notif-content .notif-text {
+            font-size: 14px;
+        }
+
+        .notif-item .notif-content .notif-time {
+            font-size: 11px;
+            color: var(--textMuted);
+            margin-top: 2px;
+        }
+
+        .notif-item.unread {
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .notif-item .notif-dismiss {
+            background: none;
+            border: none;
+            color: var(--textMuted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .notif-item .notif-dismiss:hover {
+            color: var(--red);
+        }
+
+        /* ===== CHECK-IN ===== */
+        .checkin-section {
+            background: var(--card2);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .checkin-section .checkin-btn {
+            background: var(--gold);
+            color: #0a0e17;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .checkin-section .checkin-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .checkin-section .checkin-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checkin-section .checkin-status {
+            font-size: 13px;
+            color: var(--textMuted);
+            margin-top: 6px;
+        }
+
+        .checkin-section .checkin-status strong {
+            color: var(--green);
+        }
+
+        /* ===== CHAT ===== */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        .chat-message {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            max-width: 85%;
+            word-wrap: break-word;
+            font-size: 14px;
+        }
+
+        .chat-message.user {
+            background: var(--card2);
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.admin {
+            background: var(--accent);
+            color: #0a0e17;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message .chat-time {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 2px;
+            display: block;
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-input-row input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-input-row button {
+            padding: 10px 18px;
+            background: var(--accent);
+            color: #0a0e17;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chat-user-select {
+            margin-bottom: 12px;
+        }
+
+        .chat-user-select select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-user-select select:focus {
+            border-color: var(--accent);
+        }
+
+        /* ===== ADMIN ===== */
+        .admin-section {
+            background: var(--card2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .admin-section h4 {
+            color: var(--textMuted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .admin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .admin-row:last-child {
+            border: none;
+        }
+
+        .admin-row.clickable {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .admin-row.clickable:hover {
+            background: var(--card);
+            padding-left: 6px;
+            border-radius: 6px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .admin-actions button {
+            padding: 4px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-actions .approve {
+            background: var(--green);
+            color: #0a0e17;
+        }
+
+        .admin-actions .reject {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .admin-actions .remove-admin {
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+        }
+
+        .admin-actions .make-admin {
+            background: var(--gold);
+            color: #0a0e17;
+            font-size: 10px;
+            padding: 2px 8px;
+        }
+
+        .admin-actions .chat-btn {
+            background: var(--blue);
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+        }
+
+        /* ===== LOCKED MESSAGE ===== */
+        .lock-message {
+            background: var(--card2);
+            border: 1px solid var(--red);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: var(--textMuted);
+            text-align: center;
+        }
+
+        .lock-message strong {
+            color: var(--gold);
+        }
+
+        /* ===== FORGOT PASSWORD MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .modal .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            color: var(--textMuted);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .modal .modal-close:hover {
+            color: var(--red);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-box .value {
+                font-size: 17px;
+            }
+            .machine-card {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .machine-card .price {
+                text-align: center;
+                margin-top: 8px;
+            }
+            .bottom-nav .nav-item {
+                font-size: 9px;
+                padding: 2px 8px;
+            }
+            .bottom-nav .nav-item .icon {
+                font-size: 18px;
+            }
+            .admin-row {
+                font-size: 11px;
+            }
+            .quick-actions {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 6px;
+            }
+            .quick-btn .icon {
+                font-size: 22px;
+            }
+            .quick-btn .label {
+                font-size: 10px;
+            }
+            .chat-message {
+                max-width: 95%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        /* ===== WHATSAPP FLOATING ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 95px;
+            right: 16px;
+            background: var(--whatsapp);
+            color: #fff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 50;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 420px) {
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+                bottom: 80px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app" id="app">
+
+        <!-- ===== TOAST ===== -->
+        <div class="toast" id="toast"><span id="toastMsg">Message</span></div>
+
+        <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+        <a href="https://chat.whatsapp.com/YOUR_GROUP_LINK" target="_blank" class="whatsapp-float" id="whatsappFloat" style="display:none;">
+            💬
+        </a>
+
+        <!-- ===== FORGOT PASSWORD MODAL ===== -->
+        <div class="modal-overlay" id="forgotModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeForgotModal()">✕</button>
+                <div class="modal-title">🔑 Reset Password</div>
+                <p style="font-size:13px;color:var(--textMuted);margin-bottom:16px;text-align:center;">
+                    Enter your phone number to reset your password.
+                </p>
+                <form onsubmit="resetPassword(event)">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="resetPhone" placeholder="07XXXXXXXX" required />
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="resetNewPassword" placeholder="••••••••" required minlength="6" />
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="resetConfirmPassword" placeholder="••••••••" required minlength="6" />
+                        <div class="error-text" id="resetError">❌ Passwords do not match!</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Reset Password</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="logo">⛏️ MinerUG</div>
+            <div class="user-badge" id="headerUser">
+                <span class="notif-bell" onclick="showPage('notifications')" id="notifBell">
+                    🔔
+                    <span class="badge-count" id="notifBadge" style="display:none;">0</span>
+                </span>
+                👤 <strong id="headerName">Guest</strong>
+            </div>
+        </header>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: LOGIN -->
+        <!-- ============================================================ -->
+        <div class="page active" id="page-login">
+            <div class="card" style="max-width:380px;margin:20px auto;">
+                <h2 style="text-align:center;margin-bottom:16px;">🔐 Welcome Back</h2>
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="loginPhone" placeholder="07XXXXXXXX" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required />
+                        <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</button>
+                        <div class="error-text" id="loginError">❌ Incorrect password. Please try again.</div>
+                        <span class="forgot-link" onclick="openForgotModal()">Forgot Password?</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p style="margin-top:12px;text-align:center;font-size:13px;color:var(--textMuted);">
+                    Don't have an account? <a href="#" onclick="showPage('register');return false;" style="color:var(--accent);">Register</a>
+                </p>
+                <p style="margin-top:6px;text-align:center;font-size:11px;color:var(--textMuted);">
+                    <strong>Admin:</strong> 0700000000 / admin123
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: REGISTER -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-register">
+            <div class="card" style="max-width:380px;margin:20px auto;">
+                <h2 style="text-align:center;margin-bottom:16px;">📝 Create Account</h2>
+                <form onsubmit="register(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="John Doe" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="regPhone" placeholder="07XXXXXXXX" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Password (min 6 chars)</label>
+                        <input type="password" id="regPassword" placeholder="••••••••" required minlength="6" />
+                        <button type="button" class="toggle-password" onclick="togglePassword('regPassword', this)">👁️</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" placeholder="••••••••" required minlength="6" />
+                        <button type="button" class="toggle-password" onclick="togglePassword('regConfirmPassword', this)">👁️</button>
+                        <div class="error-text" id="regPasswordError">❌ Passwords do not match!</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Referral Link (optional)</label>
+                        <input type="text" id="regReferral" placeholder="Enter referral link" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p style="margin-top:12px;text-align:center;font-size:13px;color:var(--textMuted);">
+                    Already have an account? <a href="#" onclick="showPage('login');return false;" style="color:var(--accent);">Login</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: HOME (Dashboard) -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-home">
+            <!-- Check-in Section -->
+            <div class="checkin-section">
+                <div style="font-size:28px;">🎯</div>
+                <div style="font-weight:600;font-size:16px;margin:4px 0;">Daily Check-in</div>
+                <div style="font-size:13px;color:var(--textMuted);">Get <strong style="color:var(--gold);">UGX 100</strong> bonus every day!</div>
+                <button class="checkin-btn" id="checkinBtn" onclick="checkIn()">✅ Check In Now</button>
+                <div class="checkin-status" id="checkinStatus">Last checked in: Never</div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="quick-btn" onclick="showPage('account')">
+                    <span class="icon">💰</span>
+                    <span class="label">Top Up</span>
+                </div>
+                <div class="quick-btn" onclick="showPage('account')">
+                    <span class="icon">🏦</span>
+                    <span class="label">Withdraw</span>
+                </div>
+                <div class="quick-btn" onclick="showPage('referral')">
+                    <span class="icon">👥</span>
+                    <span class="label">Refer</span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="label">💰 Deposited</div>
+                    <div class="value gold" id="homeDeposited">UGX 0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">💳 Withdrawable</div>
+                    <div class="value green" id="homeWithdrawable">UGX 0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">📈 Today's Income</div>
+                    <div class="value blue" id="homeToday">UGX 0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">👥 Team Members</div>
+                    <div class="value orange" id="homeTeam">0</div>
+                </div>
+            </div>
+
+            <!-- My Machines -->
+            <div class="card">
+                <h3>🖥️ My Machines</h3>
+                <div id="myMachines">
+                    <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No machines yet. Buy one below!</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <h3>📋 Recent Activity</h3>
+                <div id="homeActivity">
+                    <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:6px 0;">No activity yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: INVEST (Buy Machines) -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-invest">
+            <h2 style="font-size:18px;margin-bottom:12px;">🛒 Buy Mining Machines</h2>
+
+            <div class="lock-message" id="lockMessage" style="display:none;">
+                🔒 <strong>Some machines are locked!</strong><br/>
+                Upgrade your investment to unlock higher-tier machines.
+            </div>
+
+            <div id="machineList"></div>
+
+            <div class="card" style="margin-top:12px;">
+                <h3>💰 Your Balance</h3>
+                <div style="font-size:24px;font-weight:700;color:var(--gold);" id="investBalance">UGX 0</div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: REFERRAL -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-referral">
+            <h2 style="font-size:18px;margin-bottom:12px;">👥 Refer & Earn</h2>
+
+            <div class="card">
+                <h3>Your Referral Link</h3>
+                <div class="referral-code">
+                    <div class="code" id="refLink">LOADING...</div>
+                    <button class="copy-btn" onclick="copyReferralLink()">📋 Copy Link</button>
+                </div>
+                <p style="font-size:13px;color:var(--textMuted);text-align:center;">
+                    Share this link with friends! They get <strong style="color:var(--green);">UGX 5,000</strong> bonus and you earn <strong style="color:var(--green);">UGX 5,000</strong>!
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>👤 Your Team</h3>
+                <div id="teamList">
+                    <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No team members yet. Share your link!</p>
+                </div>
+                <div style="margin-top:10px;text-align:center;font-size:14px;">
+                    Total Team: <strong id="teamCount" style="color:var(--gold);">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: NEWS -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-news">
+            <h2 style="font-size:18px;margin-bottom:12px;">📰 News & Updates</h2>
+            <div class="card" id="newsContainer"></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: NOTIFICATIONS -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-notifications">
+            <h2 style="font-size:18px;margin-bottom:12px;">🔔 Notifications</h2>
+            <div class="card" id="notifContainer">
+                <div id="notifList">
+                    <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No notifications yet</p>
+                </div>
+                <button class="btn btn-secondary" onclick="clearAllNotifications()" style="margin-top:10px;">🗑️ Clear All</button>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: CHAT -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-chat">
+            <h2 style="font-size:18px;margin-bottom:12px;">💬 Messages</h2>
+
+            <div class="card">
+                <div id="chatArea">
+                    <!-- Chat UI rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: ACCOUNT -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-account">
+            <h2 style="font-size:18px;margin-bottom:12px;">⚙️ Account</h2>
+
+            <div class="card">
+                <div class="admin-row"><span>👤 Name</span><span id="accName">-</span></div>
+                <div class="admin-row"><span>📱 Phone</span><span id="accPhone">-</span></div>
+                <div class="admin-row"><span>💰 Balance</span><span id="accBalance" style="color:var(--gold);">UGX 0</span></div>
+                <div class="admin-row"><span>🖥️ Machines</span><span id="accMachines">0</span></div>
+                <div class="admin-row"><span>👥 Team</span><span id="accTeam">0</span></div>
+            </div>
+
+            <!-- Top Up Section -->
+            <div class="card">
+                <h3>💰 Top Up Balance</h3>
+                <form onsubmit="topUp(event)">
+                    <div class="form-group">
+                        <label>Amount (UGX)</label>
+                        <input type="number" id="topUpAmount" placeholder="10000" min="1000" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (MTN/Airtel)</label>
+                        <input type="tel" id="topUpPhone" placeholder="07XXXXXXXX" required />
+                    </div>
+                    <button type="submit" class="btn btn-success">💳 Top Up</button>
+                    <p style="font-size:11px;color:var(--textMuted);margin-top:6px;text-align:center;">
+                        You will receive a payment request on your phone.
+                    </p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>💳 Withdraw Funds</h3>
+                <form onsubmit="requestWithdraw(event)">
+                    <div class="form-group">
+                        <label>Amount (UGX)</label>
+                        <input type="number" id="withdrawAmount" placeholder="5000" min="5000" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (MTN/Airtel)</label>
+                        <input type="tel" id="withdrawPhone" placeholder="07XXXXXXXX" required />
+                    </div>
+                    <div style="font-size:12px;color:var(--textMuted);margin-bottom:10px;">
+                        Minimum: UGX 5,000 · Available: <span id="withdrawBalance">UGX 0</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Request Withdrawal</button>
+                </form>
+            </div>
+
+            <!-- Withdrawal History -->
+            <div class="card">
+                <h3>📋 Withdrawal History</h3>
+                <div id="withdrawHistory">
+                    <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No withdrawals yet</p>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" style="display:none;">
+                <div class="card" style="border-color:var(--gold);">
+                    <h3>👑 Admin Panel</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+                        <div class="stat-box" onclick="showPage('users')" style="cursor:pointer;">
+                            <div class="label">👥 Users</div>
+                            <div class="value gold" id="adminUsers">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">💰 Total Invested</div>
+                            <div class="value gold" id="adminInvested">UGX 0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">👑 Admins</div>
+                            <div class="value gold" id="adminCount">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Withdrawals -->
+                <div class="card">
+                    <h3>📋 Pending Withdrawals</h3>
+                    <div id="adminWithdrawals">
+                        <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No pending withdrawals</p>
+                    </div>
+                </div>
+
+                <!-- Completed Withdrawals -->
+                <div class="card">
+                    <h3>✅ Completed Withdrawals</h3>
+                    <div id="adminCompleted">
+                        <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No completed withdrawals</p>
+                    </div>
+                </div>
+
+                <!-- Manage Admins -->
+                <div class="card" style="border-color:var(--gold);">
+                    <h3>👑 Manage Admins</h3>
+                    <div id="adminList">
+                        <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">Loading admins...</p>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <form onsubmit="addAdmin(event)" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <input type="tel" id="newAdminPhone" placeholder="07XXXXXXXX" style="flex:1;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);" required />
+                            <button type="submit" class="btn btn-primary" style="width:auto;padding:10px 20px;">➕ Add Admin</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Assigned Users for Chat -->
+                <div class="card">
+                    <h3>💬 Assigned Users (Chat)</h3>
+                    <div id="assignedUsersList">
+                        <p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No assigned users</p>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <form onsubmit="assignUser(event)" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <select id="assignUserSelect" style="flex:1;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);">
+                                <option value="">Select user...</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary" style="width:auto;padding:10px 20px;">➕ Assign</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-danger" onclick="logout()" style="margin-top:10px;">🚪 Logout</button>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE: USERS (Admin View) -->
+        <!-- ============================================================ -->
+        <div class="page" id="page-users">
+            <h2 style="font-size:18px;margin-bottom:12px;">👥 All Users</h2>
+
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Phone</th><th>Balance</th><th>Machines</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="5" style="text-align:center;color:var(--textMuted);">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BOTTOM NAVIGATION -->
+        <!-- ============================================================ -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-page="home">
+                <span class="icon">🏠</span>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-page="invest">
+                <span class="icon">🛒</span>
+                <span>Invest</span>
+            </button>
+            <button class="nav-item" data-page="referral">
+                <span class="icon">👥</span>
+                <span>Referral</span>
+            </button>
+            <button class="nav-item" data-page="news">
+                <span class="icon">📰</span>
+                <span>News</span>
+            </button>
+            <button class="nav-item" data-page="account">
+                <span class="icon">⚙️</span>
+                <span>Account</span>
+                <span class="notif-dot" id="navNotifDot"></span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // ================================================================
+        // 1. DATA LAYER
+        // ================================================================
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('minerUsers') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('minerUsers', JSON.stringify(users));
+        }
+
+        function getWithdrawals() {
+            return JSON.parse(localStorage.getItem('minerWithdrawals') || '[]');
+        }
+
+        function saveWithdrawals(wds) {
+            localStorage.setItem('minerWithdrawals', JSON.stringify(wds));
+        }
+
+        function getTransactions() {
+            return JSON.parse(localStorage.getItem('minerTransactions') || '[]');
+        }
+
+        function saveTransactions(txs) {
+            localStorage.setItem('minerTransactions', JSON.stringify(txs));
+        }
+
+        function getNews() {
+            return JSON.parse(localStorage.getItem('minerNews') || '[]');
+        }
+
+        function saveNews(news) {
+            localStorage.setItem('minerNews', JSON.stringify(news));
+        }
+
+        function getNotifications() {
+            return JSON.parse(localStorage.getItem('minerNotifications') || '[]');
+        }
+
+        function saveNotifications(notifs) {
+            localStorage.setItem('minerNotifications', JSON.stringify(notifs));
+        }
+
+        function getChats() {
+            return JSON.parse(localStorage.getItem('minerChats') || '[]');
+        }
+
+        function saveChats(chats) {
+            localStorage.setItem('minerChats', JSON.stringify(chats));
+        }
+
+        function getAssignedUsers() {
+            return JSON.parse(localStorage.getItem('minerAssignedUsers') || '[]');
+        }
+
+        function saveAssignedUsers(assigned) {
+            localStorage.setItem('minerAssignedUsers', JSON.stringify(assigned));
+        }
+
+        let currentUser = null;
+
+        // ================================================================
+        // 2. MACHINE DEFINITIONS
+        // ================================================================
+
+        const MACHINE_TYPES = [{
+            id: 'm1',
+            name: '🟢 Starter Rig',
+            price: 10000,
+            dailyIncome: 2000,
+            totalReturn: 200000,
+            unlockLevel: 0,
+            icon: '🟢'
+        }, {
+            id: 'm2',
+            name: '🔵 Pro Miner',
+            price: 20000,
+            dailyIncome: 4000,
+            totalReturn: 400000,
+            unlockLevel: 10000,
+            icon: '🔵'
+        }, {
+            id: 'm3',
+            name: '🟡 Elite Hash',
+            price: 40000,
+            dailyIncome: 8000,
+            totalReturn: 800000,
+            unlockLevel: 30000,
+            icon: '🟡'
+        }, {
+            id: 'm4',
+            name: '🔴 Mega Rig',
+            price: 60000,
+            dailyIncome: 11000,
+            totalReturn: 720000,
+            unlockLevel: 60000,
+            icon: '🔴'
+        }, {
+            id: 'm5',
+            name: '💎 Diamond Farm',
+            price: 100000,
+            dailyIncome: 20000,
+            totalReturn: 200000000,
+            unlockLevel: 100000,
+            icon: '💎'
+        }];
+
+        // ================================================================
+        // 3. TOAST
+        // ================================================================
+
+        let toastTimeout;
+
+        function showToast(msg, type = '') {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            el.className = 'toast ' + type;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.remove('show'), 4000);
+        }
+
+        // ================================================================
+        // 4. PASSWORD TOGGLE
+        // ================================================================
+
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        // ================================================================
+        // 5. FORGOT PASSWORD
+        // ================================================================
+
+        function openForgotModal() {
+            document.getElementById('forgotModal').classList.add('show');
+        }
+
+        function closeForgotModal() {
+            document.getElementById('forgotModal').classList.remove('show');
+            document.getElementById('resetError').classList.remove('show');
+        }
+
+        function resetPassword(e) {
+            e.preventDefault();
+            const phone = document.getElementById('resetPhone').value.trim();
+            const newPassword = document.getElementById('resetNewPassword').value;
+            const confirmPassword = document.getElementById('resetConfirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                document.getElementById('resetError').classList.add('show');
+                return;
+            }
+            document.getElementById('resetError').classList.remove('show');
+
+            const users = getUsers();
+            const user = users.find(u => u.phone === phone);
+            if (!user) {
+                showToast('❌ Phone number not found. Please register.', 'error');
+                return;
+            }
+
+            user.password = newPassword;
+            saveUsers(users);
+            showToast('✅ Password reset successfully! Please login.', 'success');
+            closeForgotModal();
+            document.getElementById('resetPhone').value = '';
+            document.getElementById('resetNewPassword').value = '';
+            document.getElementById('resetConfirmPassword').value = '';
+        }
+
+        // ================================================================
+        // 6. NAVIGATION
+        // ================================================================
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+            const navItem = document.querySelector(`.bottom-nav .nav-item[data-page="${page}"]`);
+            if (navItem) navItem.classList.add('active');
+
+            if (page === 'home' && currentUser) refreshHome();
+            if (page === 'invest' && currentUser) renderMachines();
+            if (page === 'referral' && currentUser) refreshReferral();
+            if (page === 'account' && currentUser) refreshAccount();
+            if (page === 'notifications' && currentUser) renderNotifications();
+            if (page === 'chat' && currentUser) renderChat();
+            if (page === 'users' && currentUser && currentUser.isAdmin) renderUsersPage();
+
+            document.getElementById('whatsappFloat').style.display = currentUser ? 'flex' : 'none';
+        }
+
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                if (!currentUser && item.dataset.page !== 'login' && item.dataset.page !== 'register') {
+                    showToast('Please login first', 'error');
+                    showPage('login');
+                    return;
+                }
+                showPage(item.dataset.page);
+            });
+        });
+
+        // ================================================================
+        // 7. REGISTER with Referral Link
+        // ================================================================
+
+        function register(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const referralLink = document.getElementById('regReferral').value.trim();
+
+            if (password !== confirmPassword) {
+                document.getElementById('regPasswordError').classList.add('show');
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+            document.getElementById('regPasswordError').classList.remove('show');
+
+            let users = getUsers();
+
+            if (users.find(u => u.phone === phone)) {
+                showToast('Phone number already registered', 'error');
+                return;
+            }
+
+            // Extract referral code from link
+            let referredBy = null;
+            if (referralLink) {
+                const match = referralLink.match(/ref=([A-Z0-9]+)/i);
+                if (match) {
+                    referredBy = match[1];
+                }
+            }
+
+            const refCode = 'UG' + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+            const newUser = {
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                name,
+                phone,
+                password,
+                balance: 5000,
+                deposited: 0,
+                withdrawable: 5000,
+                todayIncome: 0,
+                totalIncome: 0,
+                totalInvested: 0,
+                isAdmin: false,
+                referralCode: refCode,
+                referredBy: referredBy || null,
+                referrals: [],
+                machines: [],
+                createdAt: new Date().toISOString(),
+                lastDaily: new Date().toISOString(),
+                lastCheckIn: null,
+                checkInStreak: 0
+            };
+
+            if (referredBy) {
+                const referrer = users.find(u => u.referralCode === referredBy);
+                if (referrer) {
+                    referrer.balance += 5000;
+                    referrer.withdrawable += 5000;
+                    referrer.referrals.push(phone);
+                    showToast('🎉 Referral bonus UGX 5,000 added!', 'success');
+                    addNotification(referrer.id, '🎉 Referral Bonus',
+                        `${name} joined using your referral link! You earned UGX 5,000.`);
+                }
+            }
+
+            users.push(newUser);
+            saveUsers(users);
+            currentUser = newUser;
+
+            addNotification(currentUser.id, '🎉 Welcome to MinerUG!',
+                'You have received UGX 5,000 welcome bonus. Start investing today!');
+
+            showToast('✅ Account created! Welcome bonus UGX 5,000 added.', 'success');
+            updateUI();
+            showPage('home');
+            refreshHome();
+        }
+
+        // ================================================================
+        // 8. LOGIN
+        // ================================================================
+
+        function login(e) {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const users = getUsers();
+            const user = users.find(u => u.phone === phone);
+
+            if (!user) {
+                document.getElementById('loginError').classList.add('show');
+                showToast('Account not found. Please register.', 'error');
+                return;
+            }
+
+            if (user.password !== password) {
+                document.getElementById('loginError').classList.add('show');
+                showToast('❌ Incorrect password. Please try again.', 'error');
+                return;
+            }
+
+            document.getElementById('loginError').classList.remove('show');
+            currentUser = user;
+            updateUI();
+            showPage('home');
+            refreshHome();
+            showToast('Welcome back, ' + user.name + '!', 'success');
+        }
+
+        // ================================================================
+        // 9. LOGOUT
+        // ================================================================
+
+        function logout() {
+            currentUser = null;
+            updateUI();
+            showPage('login');
+            showToast('Logged out');
+        }
+
+        // ================================================================
+        // 10. UI UPDATE
+        // ================================================================
+
+        function updateUI() {
+            const loggedIn = !!currentUser;
+            document.getElementById('headerName').textContent = loggedIn ? currentUser.name : 'Guest';
+            document.getElementById('bottomNav').style.display = loggedIn ? 'flex' : 'none';
+            document.getElementById('whatsappFloat').style.display = loggedIn ? 'flex' : 'none';
+
+            const adminPanel = document.getElementById('adminPanel');
+            if (loggedIn && currentUser.isAdmin) {
+                adminPanel.style.display = 'block';
+                refreshAdmin();
+                // Show Users tab for admins
+                document.querySelector('.bottom-nav .nav-item[data-page="account"]').textContent = '⚙️ Admin';
+            } else {
+                adminPanel.style.display = 'none';
+                document.querySelector('.bottom-nav .nav-item[data-page="account"]').innerHTML =
+                    '<span class="icon">⚙️</span><span>Account</span>';
+            }
+
+            updateNotifBadge();
+            if (!loggedIn) showPage('login');
+        }
+
+        // ================================================================
+        // 11. CHECK-IN
+        // ================================================================
+
+        function checkIn() {
+            if (!currentUser) {
+                showToast('Please login first', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const userIdx = users.findIndex(u => u.id === currentUser.id);
+            if (userIdx === -1) return;
+
+            const u = users[userIdx];
+            const today = new Date().toDateString();
+            const lastCheckIn = u.lastCheckIn ? new Date(u.lastCheckIn).toDateString() : null;
+
+            if (lastCheckIn === today) {
+                showToast('✅ You already checked in today! Come back tomorrow.', 'error');
+                return;
+            }
+
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toDateString();
+
+            if (lastCheckIn === yesterdayStr) {
+                u.checkInStreak = (u.checkInStreak || 0) + 1;
+            } else {
+                u.checkInStreak = 1;
+            }
+
+            const bonus = 100;
+            u.balance += bonus;
+            u.withdrawable += bonus;
+            u.lastCheckIn = new Date().toISOString();
+
+            saveUsers(users);
+            currentUser = users[userIdx];
+
+            addNotification(currentUser.id, '✅ Daily Check-in Bonus!',
+                `You received UGX ${bonus} for checking in today! Streak: ${u.checkInStreak} days 🔥`);
+
+            showToast(`✅ Check-in successful! +UGX ${bonus} bonus!`, 'success');
+            refreshHome();
+            updateCheckInUI();
+        }
+
+        function updateCheckInUI() {
+            if (!currentUser) return;
+            const u = currentUser;
+            const today = new Date().toDateString();
+            const lastCheckIn = u.lastCheckIn ? new Date(u.lastCheckIn).toDateString() : null;
+            const checkedIn = lastCheckIn === today;
+
+            const btn = document.getElementById('checkinBtn');
+            const status = document.getElementById('checkinStatus');
+
+            if (checkedIn) {
+                btn.disabled = true;
+                btn.textContent = '✅ Checked In Today';
+                status.innerHTML = `🔥 Streak: <strong>${u.checkInStreak || 0} days</strong> · Last checked in: Today`;
+            } else {
+                btn.disabled = false;
+                btn.textContent = '✅ Check In Now';
+                status.innerHTML = `Last checked in: ${lastCheckIn ? new Date(u.lastCheckIn).toLocaleDateString() : 'Never'}`;
+            }
+        }
+
+        // ================================================================
+        // 12. HOME DASHBOARD
+        // ================================================================
+
+        function refreshHome() {
+            if (!currentUser) return;
+            const u = currentUser;
+
+            processDailyIncome();
+            updateCheckInUI();
+
+            document.getElementById('homeDeposited').textContent = 'UGX ' + formatNumber(u.deposited);
+            document.getElementById('homeWithdrawable').textContent = 'UGX ' + formatNumber(u.withdrawable);
+            document.getElementById('homeToday').textContent = 'UGX ' + formatNumber(u.todayIncome);
+            document.getElementById('homeTeam').textContent = u.referrals.length;
+
+            const machineContainer = document.getElementById('myMachines');
+            if (u.machines.length === 0) {
+                machineContainer.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No machines yet. Buy one below!</p>';
+            } else {
+                machineContainer.innerHTML = u.machines.map(m => {
+                    const def = MACHINE_TYPES.find(d => d.id === m.typeId);
+                    return `
+                        <div class="admin-row">
+                            <span>${def ? def.icon : '🖥️'} ${def ? def.name : 'Machine'}</span>
+                            <span style="color:var(--green);">UGX ${formatNumber(m.dailyIncome)}/day</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const txs = getTransactions().filter(t => t.userId === u.id).slice(-5).reverse();
+            const activityContainer = document.getElementById('homeActivity');
+            if (txs.length === 0) {
+                activityContainer.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:6px 0;">No activity yet</p>';
+            } else {
+                activityContainer.innerHTML = txs.map(t => `
+                    <div class="admin-row">
+                        <span>${t.type}</span>
+                        <span>UGX ${formatNumber(t.amount)}</span>
+                        <span class="badge badge-${t.status === 'completed' ? 'success' : t.status === 'pending' ? 'warning' : 'info'}">${t.status}</span>
+                    </div>
+                `).join('');
+            }
+
+            updateNotifBadge();
+        }
+
+        function formatNumber(n) {
+            return Number(n).toLocaleString('en-US');
+        }
+
+        // ================================================================
+        // 13. DAILY INCOME
+        // ================================================================
+
+        function processDailyIncome() {
+            if (!currentUser) return;
+            const users = getUsers();
+            const userIdx = users.findIndex(u => u.id === currentUser.id);
+            if (userIdx === -1) return;
+
+            const u = users[userIdx];
+            const now = new Date();
+            const last = new Date(u.lastDaily || u.createdAt);
+            const hoursDiff = (now - last) / (1000 * 60 * 60);
+
+            if (hoursDiff >= 24 && u.machines.length > 0) {
+                let totalDaily = 0;
+                u.machines.forEach(m => {
+                    const def = MACHINE_TYPES.find(d => d.id === m.typeId);
+                    if (def) totalDaily += def.dailyIncome;
+                });
+
+                u.balance += totalDaily;
+                u.withdrawable += totalDaily;
+                u.todayIncome = totalDaily;
+                u.totalIncome += totalDaily;
+                u.lastDaily = now.toISOString();
+
+                const txs = getTransactions();
+                txs.push({
+                    id: Date.now().toString(36),
+                    userId: u.id,
+                    type: 'Daily Income',
+                    amount: totalDaily,
+                    status: 'completed',
+                    date: now.toISOString()
+                });
+                saveTransactions(txs);
+
+                saveUsers(users);
+                currentUser = users[userIdx];
+
+                addNotification(currentUser.id, '💰 Daily Income',
+                    `You earned UGX ${formatNumber(totalDaily)} from your mining machines today!`);
+
+                if (document.getElementById('page-home').classList.contains('active')) {
+                    showToast(`💰 Daily income UGX ${formatNumber(totalDaily)} added!`, 'success');
+                }
+            } else {
+                const today = new Date().toDateString();
+                const lastDay = new Date(u.lastDaily).toDateString();
+                if (today !== lastDay) {
+                    u.todayIncome = 0;
+                    saveUsers(users);
+                    currentUser = users[userIdx];
+                }
+            }
+        }
+
+        // ================================================================
+        // 14. INVEST
+        // ================================================================
+
+        function renderMachines() {
+            if (!currentUser) return;
+            const container = document.getElementById('machineList');
+            document.getElementById('investBalance').textContent = 'UGX ' + formatNumber(currentUser.balance);
+
+            const totalInvested = currentUser.deposited || 0;
+            let showLockMessage = false;
+
+            container.innerHTML = MACHINE_TYPES.map(m => {
+                const owned = currentUser.machines.filter(mm => mm.typeId === m.id).length;
+                const isLocked = totalInvested < m.unlockLevel && m.unlockLevel > 0;
+
+                if (isLocked) showLockMessage = true;
+
+                return `
+                    <div class="machine-card ${isLocked ? 'locked' : ''}">
+                        <div class="info">
+                            <div class="name">${m.icon} ${m.name}</div>
+                            <div class="detail">
+                                💰 Price: <span class="highlight">UGX ${formatNumber(m.price)}</span>
+                            </div>
+                            <div class="detail">
+                                📈 Daily: <span class="highlight">UGX ${formatNumber(m.dailyIncome)}</span>
+                            </div>
+                            <div class="detail">
+                                🔄 Total Return: <span class="highlight">UGX ${formatNumber(m.totalReturn)}</span>
+                            </div>
+                            ${isLocked ? `<div class="detail"><span class="locked-text">🔒 Requires UGX ${formatNumber(m.unlockLevel)} invested</span></div>` : ''}
+                            <div class="detail" style="color:var(--textMuted);font-size:11px;">
+                                Owned: ${owned}
+                            </div>
+                        </div>
+                        <div class="price">
+                            <button class="btn-buy" onclick="buyMachine('${m.id}')" 
+                                ${currentUser.balance < m.price || isLocked ? 'disabled' : ''}>
+                                ${isLocked ? '🔒 Locked' : 'Buy UGX ' + formatNumber(m.price)}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('lockMessage').style.display = showLockMessage ? 'block' : 'none';
+        }
+
+        function buyMachine(typeId) {
+            if (!currentUser) { showToast('Please login first', 'error'); return; }
+
+            const machine = MACHINE_TYPES.find(m => m.id === typeId);
+            if (!machine) return;
+
+            const totalInvested = currentUser.deposited || 0;
+            if (totalInvested < machine.unlockLevel && machine.unlockLevel > 0) {
+                showToast(`🔒 This machine requires UGX ${formatNumber(machine.unlockLevel)} total invested to unlock`, 'error');
+                return;
+            }
+
+            if (currentUser.balance < machine.price) {
+                showToast('Insufficient balance! You need UGX ' + formatNumber(machine.price), 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const userIdx = users.findIndex(u => u.id === currentUser.id);
+            if (userIdx === -1) return;
+
+            users[userIdx].balance -= machine.price;
+            users[userIdx].deposited += machine.price;
+            users[userIdx].totalInvested = users[userIdx].deposited;
+            users[userIdx].machines.push({
+                typeId: machine.id,
+                name: machine.name,
+                dailyIncome: machine.dailyIncome,
+                purchasedAt: new Date().toISOString()
+            });
+
+            const txs = getTransactions();
+            txs.push({
+                id: Date.now().toString(36),
+                userId: currentUser.id,
+                type: 'Machine Purchase',
+                amount: machine.price,
+                machine: machine.name,
+                status: 'completed',
+                date: new Date().toISOString()
+            });
+            saveTransactions(txs);
+
+            saveUsers(users);
+            currentUser = users[userIdx];
+
+            addNotification(currentUser.id, '🖥️ Machine Purchased',
+                `You purchased ${machine.name} for UGX ${formatNumber(machine.price)}. It earns UGX ${formatNumber(machine.dailyIncome)} daily!`);
+
+            showToast(`✅ Purchased ${machine.name}!`, 'success');
+            renderMachines();
+            refreshHome();
+        }
+
+        // ================================================================
+        // 15. TOP UP
+        // ================================================================
+
+        function topUp(e) {
+            e.preventDefault();
+            if (!currentUser) { showToast('Please login first', 'error'); return; }
+
+            const amount = parseFloat(document.getElementById('topUpAmount').value);
+            const phone = document.getElementById('topUpPhone').value.trim();
+
+            if (!amount || amount < 1000) {
+                showToast('Minimum top up is UGX 1,000', 'error');
+                return;
+            }
+
+            if (!phone || phone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            showToast(`📱 Payment request of UGX ${formatNumber(amount)} sent to ${phone}. Please confirm payment.`, 'success');
+
+            const users = getUsers();
+            const admins = users.filter(u => u.isAdmin);
+            admins.forEach(admin => {
+                addNotification(admin.id, '💰 New Top Up Request',
+                    `${currentUser.name} (${currentUser.phone}) requested to top up UGX ${formatNumber(amount)} via ${phone}`);
+            });
+
+            setTimeout(() => {
+                const users2 = getUsers();
+                const userIdx2 = users2.findIndex(u => u.id === currentUser.id);
+                if (userIdx2 !== -1) {
+                    users2[userIdx2].balance += amount;
+                    users2[userIdx2].deposited += amount;
+                    users2[userIdx2].totalInvested = users2[userIdx2].deposited;
+                    users2[userIdx2].withdrawable += amount;
+                    saveUsers(users2);
+                    currentUser = users2[userIdx2];
+
+                    addNotification(currentUser.id, '💰 Top Up Successful',
+                        `You successfully topped up UGX ${formatNumber(amount)}. Your new balance is UGX ${formatNumber(currentUser.balance)}.`);
+
+                    showToast(`✅ Top up of UGX ${formatNumber(amount)} confirmed!`, 'success');
+                    refreshHome();
+                    refreshAccount();
+                }
+            }, 3000);
+
+            document.getElementById('topUpAmount').value = '';
+            document.getElementById('topUpPhone').value = '';
+        }
+
+        // ================================================================
+        // 16. REFERRAL with Links
+        // ================================================================
+
+        function refreshReferral() {
+            if (!currentUser) return;
+
+            const baseUrl = window.location.href.split('?')[0];
+            const refLink = baseUrl + '?ref=' + currentUser.referralCode;
+
+            document.getElementById('refLink').textContent = refLink;
+            document.getElementById('teamCount').textContent = currentUser.referrals.length;
+
+            const container = document.getElementById('teamList');
+            if (currentUser.referrals.length === 0) {
+                container.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No team members yet. Share your link!</p>';
+            } else {
+                container.innerHTML = currentUser.referrals.map(phone => `
+                    <div class="admin-row">
+                        <span>📱 ${phone}</span>
+                        <span class="badge badge-success">Joined</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function copyReferralLink() {
+            const link = document.getElementById('refLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                showToast('📋 Referral link copied!', 'success');
+            }).catch(() => {
+                const input = document.createElement('input');
+                input.value = link;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('📋 Referral link copied!', 'success');
+            });
+        }
+
+        // ================================================================
+        // 17. ACCOUNT & WITHDRAW
+        // ================================================================
+
+        function refreshAccount() {
+            if (!currentUser) return;
+            const u = currentUser;
+            document.getElementById('accName').textContent = u.name;
+            document.getElementById('accPhone').textContent = u.phone;
+            document.getElementById('accBalance').textContent = 'UGX ' + formatNumber(u.balance);
+            document.getElementById('accMachines').textContent = u.machines.length;
+            document.getElementById('accTeam').textContent = u.referrals.length;
+            document.getElementById('withdrawBalance').textContent = 'UGX ' + formatNumber(u.withdrawable);
+
+            const wds = getWithdrawals().filter(w => w.userId === u.id).reverse();
+            const historyContainer = document.getElementById('withdrawHistory');
+            if (wds.length === 0) {
+                historyContainer.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No withdrawals yet</p>';
+            } else {
+                historyContainer.innerHTML = wds.map(w => `
+                    <div class="admin-row">
+                        <span>UGX ${formatNumber(w.amount)}</span>
+                        <span>${w.withdrawPhone}</span>
+                        <span class="badge badge-${w.status === 'completed' ? 'completed' : w.status === 'pending' ? 'warning' : 'danger'}">${w.status.toUpperCase()}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function requestWithdraw(e) {
+            e.preventDefault();
+            if (!currentUser) { showToast('Please login first', 'error'); return; }
+
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const phone = document.getElementById('withdrawPhone').value.trim();
+
+            if (!amount || amount < 5000) {
+                showToast('Minimum withdrawal is UGX 5,000', 'error');
+                return;
+            }
+
+            if (amount > currentUser.withdrawable) {
+                showToast('Insufficient balance! You have UGX ' + formatNumber(currentUser.withdrawable), 'error');
+                return;
+            }
+
+            if (!phone || phone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const userIdx = users.findIndex(u => u.id === currentUser.id);
+            if (userIdx === -1) return;
+
+            users[userIdx].withdrawable -= amount;
+            saveUsers(users);
+            currentUser = users[userIdx];
+
+            const wds = getWithdrawals();
+            wds.push({
+                id: Date.now().toString(36),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userPhone: currentUser.phone,
+                amount: amount,
+                withdrawPhone: phone,
+                status: 'pending',
+                date: new Date().toISOString()
+            });
+            saveWithdrawals(wds);
+
+            const txs = getTransactions();
+            txs.push({
+                id: Date.now().toString(36),
+                userId: currentUser.id,
+                type: 'Withdrawal Request',
+                amount: amount,
+                status: 'pending',
+                date: new Date().toISOString()
+            });
+            saveTransactions(txs);
+
+            const admins = users.filter(u => u.isAdmin);
+            admins.forEach(admin => {
+                addNotification(admin.id, '💳 New Withdrawal Request',
+                    `${currentUser.name} (${currentUser.phone}) requested UGX ${formatNumber(amount)} to ${phone}`);
+            });
+
+            showToast('💰 Withdrawal request of UGX ' + formatNumber(amount) + ' submitted. Awaiting admin approval.', 'success');
+            refreshAccount();
+            refreshHome();
+            document.getElementById('withdrawAmount').value = '';
+            document.getElementById('withdrawPhone').value = '';
+        }
+
+        // ================================================================
+        // 18. NOTIFICATIONS
+        // ================================================================
+
+        function addNotification(userId, title, message) {
+            const notifs = getNotifications();
+            notifs.push({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
+                userId: userId,
+                title: title,
+                message: message,
+                read: false,
+                date: new Date().toISOString()
+            });
+            saveNotifications(notifs);
+
+            if (currentUser && currentUser.id === userId) {
+                updateNotifBadge();
+            }
+        }
+
+        function getUnreadCount(userId) {
+            const notifs = getNotifications();
+            return notifs.filter(n => n.userId === userId && !n.read).length;
+        }
+
+        function updateNotifBadge() {
+            if (!currentUser) return;
+            const count = getUnreadCount(currentUser.id);
+            const badge = document.getElementById('notifBadge');
+            const dot = document.getElementById('navNotifDot');
+
+            if (count > 0) {
+                badge.style.display = 'inline';
+                badge.textContent = count;
+                dot.classList.add('show');
+            } else {
+                badge.style.display = 'none';
+                dot.classList.remove('show');
+            }
+        }
+
+        function renderNotifications() {
+            if (!currentUser) return;
+            const notifs = getNotifications().filter(n => n.userId === currentUser.id).reverse();
+            const container = document.getElementById('notifList');
+
+            const allNotifs = getNotifications();
+            allNotifs.forEach(n => {
+                if (n.userId === currentUser.id) n.read = true;
+            });
+            saveNotifications(allNotifs);
+            updateNotifBadge();
+
+            if (notifs.length === 0) {
+                container.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No notifications yet</p>';
+            } else {
+                container.innerHTML = notifs.map(n => `
+                    <div class="notif-item">
+                        <div class="notif-icon">🔔</div>
+                        <div class="notif-content">
+                            <div class="notif-text"><strong>${n.title}</strong><br/>${n.message}</div>
+                            <div class="notif-time">${new Date(n.date).toLocaleString()}</div>
+                        </div>
+                        <button class="notif-dismiss" onclick="dismissNotification('${n.id}')">✕</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function dismissNotification(id) {
+            let notifs = getNotifications();
+            notifs = notifs.filter(n => n.id !== id);
+            saveNotifications(notifs);
+            renderNotifications();
+            updateNotifBadge();
+        }
+
+        function clearAllNotifications() {
+            if (!currentUser) return;
+            let notifs = getNotifications();
+            notifs = notifs.filter(n => n.userId !== currentUser.id);
+            saveNotifications(notifs);
+            renderNotifications();
+            updateNotifBadge();
+            showToast('All notifications cleared', 'success');
+        }
+
+        // ================================================================
+        // 19. CHAT SYSTEM
+        // ================================================================
+
+        function renderChat() {
+            if (!currentUser) return;
+            const container = document.getElementById('chatArea');
+
+            const assigned = getAssignedUsers();
+            const isAdmin = currentUser.isAdmin;
+
+            // Check if user has an assigned admin
+            const assignedAdmin = assigned.find(a => a.userId === currentUser.id);
+
+            if (!isAdmin && !assignedAdmin) {
+                container.innerHTML = `
+                    <div class="card">
+                        <p style="color:var(--textMuted);text-align:center;padding:20px 0;">
+                            No admin assigned to you yet. Please wait for support.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (isAdmin) {
+                // Admin view - show all assigned users
+                const myAssignments = assigned.filter(a => a.adminId === currentUser.id);
+
+                if (myAssignments.length === 0) {
+                    container.innerHTML = `
+                        <div class="card">
+                            <p style="color:var(--textMuted);text-align:center;padding:20px 0;">
+                                No users assigned to you yet. Assign users from Admin panel.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = `
+                    <div class="chat-user-select">
+                        <label style="font-size:13px;color:var(--textMuted);display:block;margin-bottom:4px;">Select user to chat:</label>
+                        <select id="chatUserSelect" onchange="loadChatMessages()">
+                            ${myAssignments.map(a => `
+                                <option value="${a.userId}">${a.userName} (${a.userPhone})</option>
+                            `).join('')}
+                        </select>
+                    </div>
+                    <div id="chatMessagesContainer" style="max-height:300px;overflow-y:auto;padding:10px 0;"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" placeholder="Type a message..." />
+                        <button onclick="sendChatMessage()">Send</button>
+                    </div>
+                `;
+                container.innerHTML = html;
+
+                // Load messages for first user
+                if (myAssignments.length > 0) {
+                    loadChatMessages();
+                }
+            } else {
+                // User view - chat with assigned admin
+                const adminId = assignedAdmin.adminId;
+                const users = getUsers();
+                const admin = users.find(u => u.id === adminId);
+
+                let html = `
+                    <div style="font-size:13px;color:var(--textMuted);margin-bottom:10px;">
+                        💬 Chat with <strong>${admin ? admin.name : 'Support'}</strong>
+                    </div>
+                    <div id="chatMessagesContainer" style="max-height:300px;overflow-y:auto;padding:10px 0;"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" placeholder="Type a message..." />
+                        <button onclick="sendChatMessage()">Send</button>
+                    </div>
+                `;
+                container.innerHTML = html;
+                loadChatMessages();
+            }
+        }
+
+        function loadChatMessages() {
+            const container = document.getElementById('chatMessagesContainer');
+            if (!container) return;
+
+            const isAdmin = currentUser.isAdmin;
+            let userId;
+
+            if (isAdmin) {
+                const select = document.getElementById('chatUserSelect');
+                if (!select) return;
+                userId = select.value;
+            } else {
+                userId = currentUser.id;
+            }
+
+            const chats = getChats();
+            const chatMessages = chats.filter(c =>
+                (c.senderId === userId && c.receiverId === currentUser.id) ||
+                (c.senderId === currentUser.id && c.receiverId === userId) ||
+                (c.senderId === userId && c.receiverId === currentUser.id) ||
+                (c.senderId === currentUser.id && c.receiverId === userId)
+            );
+
+            if (chatMessages.length === 0) {
+                container.innerHTML = '<p style="color:var(--textMuted);text-align:center;padding:20px 0;">No messages yet. Start a conversation!</p>';
+                return;
+            }
+
+            // Mark messages as read
+            const allChats = getChats();
+            allChats.forEach(c => {
+                if (c.receiverId === currentUser.id && c.senderId === userId) {
+                    c.read = true;
+                }
+            });
+            saveChats(allChats);
+
+            container.innerHTML = chatMessages.map(c => {
+                const isMine = c.senderId === currentUser.id;
+                return `
+                    <div class="chat-message ${isMine ? 'user' : 'admin'}">
+                        ${c.message}
+                        <span class="chat-time">${new Date(c.date).toLocaleString()}</span>
+                    </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            if (!input) return;
+            const message = input.value.trim();
+            if (!message) return;
+
+            const isAdmin = currentUser.isAdmin;
+            let receiverId;
+
+            if (isAdmin) {
+                const select = document.getElementById('chatUserSelect');
+                if (!select) return;
+                receiverId = select.value;
+            } else {
+                const assigned = getAssignedUsers();
+                const assignment = assigned.find(a => a.userId === currentUser.id);
+                if (!assignment) {
+                    showToast('No admin assigned to you', 'error');
+                    return;
+                }
+                receiverId = assignment.adminId;
+            }
+
+            const chats = getChats();
+            chats.push({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
+                senderId: currentUser.id,
+                senderName: currentUser.name,
+                receiverId: receiverId,
+                message: message,
+                read: false,
+                date: new Date().toISOString()
+            });
+            saveChats(chats);
+
+            input.value = '';
+            loadChatMessages();
+
+            // Notify receiver
+            addNotification(receiverId, '💬 New Message',
+                `${currentUser.name} sent: "${message.substring(0, 50)}${message.length > 50 ? '...' : ''}"`);
+
+            // Scroll to bottom
+            const container = document.getElementById('chatMessagesContainer');
+            if (container) container.scrollTop = container.scrollHeight;
+        }
+
+        // ================================================================
+        // 20. ADMIN PANEL
+        // ================================================================
+
+        function refreshAdmin() {
+            if (!currentUser || !currentUser.isAdmin) return;
+
+            const users = getUsers();
+            const wds = getWithdrawals();
+            const assigned = getAssignedUsers();
+
+            document.getElementById('adminUsers').textContent = users.length;
+            document.getElementById('adminInvested').textContent = 'UGX ' + formatNumber(
+                users.reduce((s, u) => s + u.deposited, 0)
+            );
+            document.getElementById('adminCount').textContent = users.filter(u => u.isAdmin).length;
+
+            // Pending Withdrawals
+            const pendingContainer = document.getElementById('adminWithdrawals');
+            const pending = wds.filter(w => w.status === 'pending');
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No pending withdrawals</p>';
+            } else {
+                pendingContainer.innerHTML = pending.map(w => `
+                    <div class="admin-row">
+                        <span><strong>${w.userName}</strong> (${w.userPhone})</span>
+                        <span style="color:var(--gold);">UGX ${formatNumber(w.amount)}</span>
+                        <span style="font-size:11px;color:var(--textMuted);">${w.withdrawPhone}</span>
+                        <div class="admin-actions">
+                            <button class="approve" onclick="approveWithdraw('${w.id}')">✅ Approve</button>
+                            <button class="reject" onclick="rejectWithdraw('${w.id}')">❌ Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Completed Withdrawals
+            const completedContainer = document.getElementById('adminCompleted');
+            const completed = wds.filter(w => w.status === 'completed' || w.status === 'approved');
+            if (completed.length === 0) {
+                completedContainer.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No completed withdrawals</p>';
+            } else {
+                completedContainer.innerHTML = completed.map(w => `
+                    <div class="admin-row">
+                        <span>${w.userName}</span>
+                        <span>UGX ${formatNumber(w.amount)}</span>
+                        <span class="badge badge-completed">✅ COMPLETED</span>
+                    </div>
+                `).join('');
+            }
+
+            renderAdminList();
+            renderAssignedUsers();
+
+            // Update assign user dropdown
+            const select = document.getElementById('assignUserSelect');
+            if (select) {
+                const nonAdmins = users.filter(u => !u.isAdmin && u.id !== currentUser.id);
+                select.innerHTML = '<option value="">Select user...</option>' +
+                    nonAdmins.map(u => `<option value="${u.id}">${u.name} (${u.phone})</option>`).join('');
+            }
+        }
+
+        // ================================================================
+        // 21. ADMIN LIST MANAGEMENT
+        // ================================================================
+
+        function renderAdminList() {
+            const users = getUsers();
+            const admins = users.filter(u => u.isAdmin);
+            const container = document.getElementById('adminList');
+
+            if (admins.length === 0) {
+                container.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No admins found</p>';
+                return;
+            }
+
+            container.innerHTML = admins.map(admin => `
+                <div class="admin-row">
+                    <span>${admin.name}</span>
+                    <span style="font-size:12px;color:var(--textMuted);">${admin.phone}</span>
+                    <span class="badge badge-success">👑 Admin</span>
+                    ${admin.id !== currentUser.id ? `<button class="admin-actions remove-admin" onclick="removeAdmin('${admin.id}')">Remove</button>` : '<span style="font-size:11px;color:var(--textMuted);">(You)</span>'}
+                </div>
+            `).join('');
+        }
+
+        function addAdmin(e) {
+            e.preventDefault();
+            if (!currentUser || !currentUser.isAdmin) {
+                showToast('Admin access required', 'error');
+                return;
+            }
+
+            const phone = document.getElementById('newAdminPhone').value.trim();
+            if (!phone || phone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const user = users.find(u => u.phone === phone);
+            if (!user) {
+                showToast('User not found. They must register first.', 'error');
+                return;
+            }
+
+            if (user.isAdmin) {
+                showToast('User is already an admin', 'error');
+                return;
+            }
+
+            user.isAdmin = true;
+            saveUsers(users);
+            renderAdminList();
+            refreshAdmin();
+            showToast(`✅ ${user.name} is now an admin!`, 'success');
+
+            addNotification(user.id, '👑 Admin Privileges Granted',
+                `You have been made an admin by ${currentUser.name}. You can now manage the platform.`);
+
+            document.getElementById('newAdminPhone').value = '';
+        }
+
+        function removeAdmin(adminId) {
+            if (!currentUser || !currentUser.isAdmin) {
+                showToast('Admin access required', 'error');
+                return;
+            }
+
+            if (!confirm('Remove this admin?')) return;
+
+            const users = getUsers();
+            const user = users.find(u => u.id === adminId);
+            if (!user) return;
+
+            if (user.id === currentUser.id) {
+                showToast('You cannot remove yourself as admin', 'error');
+                return;
+            }
+
+            user.isAdmin = false;
+            saveUsers(users);
+            renderAdminList();
+            refreshAdmin();
+            showToast(`❌ ${user.name} is no longer an admin`, 'success');
+        }
+
+        // ================================================================
+        // 22. ASSIGN USERS FOR CHAT
+        // ================================================================
+
+        function renderAssignedUsers() {
+            if (!currentUser || !currentUser.isAdmin) return;
+
+            const assigned = getAssignedUsers();
+            const myAssignments = assigned.filter(a => a.adminId === currentUser.id);
+            const container = document.getElementById('assignedUsersList');
+
+            if (myAssignments.length === 0) {
+                container.innerHTML = '<p style="color:var(--textMuted);font-size:13px;text-align:center;padding:10px 0;">No assigned users</p>';
+                return;
+            }
+
+            container.innerHTML = myAssignments.map(a => `
+                <div class="admin-row">
+                    <span>${a.userName}</span>
+                    <span style="font-size:12px;color:var(--textMuted);">${a.userPhone}</span>
+                    <button class="admin-actions chat-btn" onclick="assignUserChat('${a.userId}')">💬 Chat</button>
+                    <button class="admin-actions remove-admin" onclick="unassignUser('${a.userId}')">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function assignUser(e) {
+            e.preventDefault();
+            if (!currentUser || !currentUser.isAdmin) {
+                showToast('Admin access required', 'error');
+                return;
+            }
+
+            const userId = document.getElementById('assignUserSelect').value;
+            if (!userId) {
+                showToast('Please select a user', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const user = users.find(u => u.id === userId);
+            if (!user) {
+                showToast('User not found', 'error');
+                return;
+            }
+
+            const assigned = getAssignedUsers();
+            if (assigned.find(a => a.userId === userId)) {
+                showToast('User already assigned to an admin', 'error');
+                return;
+            }
+
+            assigned.push({
+                userId: user.id,
+                userName: user.name,
+                userPhone: user.phone,
+                adminId: currentUser.id,
+                adminName: currentUser.name,
+                assignedAt: new Date().toISOString()
+            });
+            saveAssignedUsers(assigned);
+
+            renderAssignedUsers();
+            refreshAdmin();
+            showToast(`✅ ${user.name} assigned to you for chat support!`, 'success');
+
+            addNotification(user.id, '💬 Support Assigned',
+                `You have been assigned to ${currentUser.name} for chat support. You can now chat with them.`);
+        }
+
+        function unassignUser(userId) {
+            if (!confirm('Remove this user from your assigned list?')) return;
+
+            let assigned = getAssignedUsers();
+            assigned = assigned.filter(a => !(a.userId === userId && a.adminId === currentUser.id));
+            saveAssignedUsers(assigned);
+
+            renderAssignedUsers();
+            refreshAdmin();
+            showToast('User unassigned', 'success');
+        }
+
+        function assignUserChat(userId) {
+            // Navigate to chat with this user
+            showPage('chat');
+            setTimeout(() => {
+                const select = document.getElementById('chatUserSelect');
+                if (select) {
+                    select.value = userId;
+                    loadChatMessages();
+                }
+            }, 100);
+        }
+
+        // ================================================================
+        // 23. USERS PAGE (Admin)
+        // ================================================================
+
+        function renderUsersPage() {
+            if (!currentUser || !currentUser.isAdmin) {
+                showToast('Admin access required', 'error');
+                return;
+            }
+
+            const users = getUsers();
+            const container = document.getElementById('usersTableBody');
+
+            if (users.length === 0) {
+                container.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--textMuted);">No users</td></tr>';
+                return;
+            }
+
+            container.innerHTML = users.map(u => `
+                <tr>
+                    <td>${u.name} ${u.isAdmin ? '👑' : ''}</td>
+                    <td>${u.phone}</td>
+                    <td>UGX ${formatNumber(u.balance)}</td>
+                    <td>${u.machines.length}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="adminChatUser('${u.id}')">💬 Chat</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function adminChatUser(userId) {
+            // Navigate to chat with this user
+            showPage('chat');
+            setTimeout(() => {
+                const select = document.getElementById('chatUserSelect');
+                if (select) {
+                    select.value = userId;
+                    loadChatMessages();
+                }
+            }, 100);
+        }
+
+        // ================================================================
+        // 24. ADMIN ACTIONS
+        // ================================================================
+
+        function approveWithdraw(wdId) {
+            const wds = getWithdrawals();
+            const idx = wds.findIndex(w => w.id === wdId);
+            if (idx === -1) return;
+
+            wds[idx].status = 'completed';
+            saveWithdrawals(wds);
+
+            const txs = getTransactions();
+            txs.push({
+                id: Date.now().toString(36),
+                userId: wds[idx].userId,
+                type: 'Withdrawal Completed',
+                amount: wds[idx].amount,
+                status: 'completed',
+                date: new Date().toISOString()
+            });
+            saveTransactions(txs);
+
+            addNotification(wds[idx].userId, '✅ Withdrawal Approved',
+                `Your withdrawal of UGX ${formatNumber(wds[idx].amount)} has been approved and sent to ${wds[idx].withdrawPhone}.`);
+
+            refreshAdmin();
+            showToast(`✅ Withdrawal of UGX ${formatNumber(wds[idx].amount)} marked as COMPLETED!`, 'success');
+        }
+
+        function rejectWithdraw(wdId) {
+            const wds = getWithdrawals();
+            const idx = wds.findIndex(w => w.id === wdId);
+            if (idx === -1) return;
+
+            const users = getUsers();
+            const userIdx = users.findIndex(u => u.id === wds[idx].userId);
+            if (userIdx !== -1) {
+                users[userIdx].withdrawable += wds[idx].amount;
+                users[userIdx].balance += wds[idx].amount;
+                saveUsers(users);
+
+                if (currentUser && currentUser.id === wds[idx].userId) {
+                    currentUser = users[userIdx];
+                }
+            }
+
+            wds[idx].status = 'rejected';
+            saveWithdrawals(wds);
+
+            const txs = getTransactions();
+            txs.push({
+                id: Date.now().toString(36),
+                userId: wds[idx].userId,
+                type: 'Withdrawal Rejected (Refunded)',
+                amount: wds[idx].amount,
+                status: 'completed',
+                date: new Date().toISOString()
+            });
+            saveTransactions(txs);
+
+            addNotification(wds[idx].userId, '❌ Withdrawal Rejected',
+                `Your withdrawal of UGX ${formatNumber(wds[idx].amount)} was rejected. Funds have been refunded to your balance.`);
+
+            refreshAdmin();
+            showToast('❌ Withdrawal rejected, funds refunded', 'success');
+        }
+
+        // ================================================================
+        // 25. AUTO-DAILY INCOME
+        // ================================================================
+
+        setInterval(() => {
+            if (currentUser) {
+                processDailyIncome();
+                if (document.getElementById('page-home').classList.contains('active')) {
+                    refreshHome();
+                }
+                if (document.getElementById('page-account').classList.contains('active')) {
+                    refreshAccount();
+                }
+            }
+        }, 60000);
+
+        // ================================================================
+        // 26. INIT
+        // ================================================================
+
+        let users = getUsers();
+        if (!users.find(u => u.isAdmin)) {
+            users.push({
+                id: 'admin001',
+                name: 'Admin',
+                phone: '0700000000',
+                password: 'admin123',
+                balance: 1000000,
+                deposited: 0,
+                withdrawable: 1000000,
+                todayIncome: 0,
+                totalIncome: 0,
+                totalInvested: 0,
+                isAdmin: true,
+                referralCode: 'ADMIN001',
+                referredBy: null,
+                referrals: [],
+                machines: [],
+                createdAt: new Date().toISOString(),
+                lastDaily: new Date().toISOString(),
+                lastCheckIn: null,
+                checkInStreak: 0
+            });
+            saveUsers(users);
+        }
+
+        let news = getNews();
+        if (news.length === 0) {
+            news = [
+                { title: '🚀 New Machines Added!', date: 'Today · 10:30 AM', content: 'New mining machines available. Check the Invest tab!' },
+                { title: '💰 Withdrawal System Update', date: 'Yesterday · 4:15 PM',
+                content: 'Minimum withdrawal is now UGX 5,000. Approvals within 24hrs.' },
+                { title: '📈 Daily Income Report', date: new Date().toDateString() + ' · 8:00 AM',
+                content: 'All machines are operating at 100% efficiency. Great returns!' }
+            ];
+            saveNews(news);
+        }
+
+        const newsContainer = document.getElementById('newsContainer');
+        if (newsContainer) {
+            newsContainer.innerHTML = `
+                <h3 style="font-size:15px;color:var(--textMuted);margin-bottom:10px;">📰 News & Updates</h3>
+                ${news.map(n => `
+                    <div class="news-item">
+                        <div class="title">${n.title}</div>
+                        <div class="date">${n.date}</div>
+                        <p style="font-size:13px;color:var(--textMuted);margin-top:4px;">${n.content}</p>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        updateUI();
+        showPage('login');
+
+        console.log('⛏️ MinerUG loaded successfully!');
+        console.log('📱 Admin: 0700000000');
+        console.log('🔑 Password: admin123');
+        console.log('✅ New Features:');
+        console.log('   - 👁️ Show/Hide Password Toggle');
+        console.log('   - 🔑 Forgot Password Reset');
+        console.log('   - 💬 Admin-User Chat System');
+        console.log('   - 👥 Users Page for Admins');
+        console.log('   - 🔗 Referral Links instead of Codes');
+        console.log('   - 📋 Admin can assign users for chat');
+    </script>
+
+</body>
+</html>
